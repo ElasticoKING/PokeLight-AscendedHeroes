@@ -1,0 +1,554 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#E8181A;
+  --red-dark:#B01214;
+  --black:#0a0a0a;
+  --dark:#111114;
+  --dark2:#1a1a1f;
+  --dark3:#242429;
+  --border:#2a2a30;
+  --text:#f0f0f0;
+  --muted:#888;
+  --card-w:130px;
+}
+.pl{background:var(--dark);border-radius:16px;overflow:hidden;font-family:'DM Sans',sans-serif;color:var(--text);min-height:400px}
+
+.pl-hero{
+  background:var(--black);
+  padding:28px 20px 24px;
+  position:relative;
+  border-bottom:1px solid var(--border);
+  overflow:hidden;
+}
+.pl-hero::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,24,26,0.15) 0%,transparent 70%);
+  pointer-events:none;
+}
+.pl-hero::after{
+  content:'';position:absolute;bottom:-40px;left:40px;
+  width:140px;height:140px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,24,26,0.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.pl-brand-row{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.pl-pokeball{width:28px;height:28px;border-radius:50%;border:2px solid var(--red);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;flex-shrink:0}
+.pl-pokeball::before{content:'';position:absolute;top:0;left:0;right:0;height:50%;background:var(--red)}
+.pl-pokeball::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;background:var(--dark);border:2px solid var(--red);z-index:1}
+.pl-brand{font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.15em;color:var(--muted);text-transform:uppercase}
+.pl-title{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;color:#fff;line-height:1.1;margin-bottom:4px}
+.pl-title span{color:var(--red)}
+.pl-sub{font-size:12px;color:var(--muted);letter-spacing:0.03em}
+
+.pl-stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
+.pl-stat{padding:14px 8px;text-align:center;border-right:1px solid var(--border);position:relative}
+.pl-stat:last-child{border-right:none}
+.pl-stat-val{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:#fff}
+.pl-stat-val.red{color:var(--red)}
+.pl-stat-lbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:1px}
+
+.pl-controls{padding:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:10px}
+.pl-search{position:relative}
+.pl-search input{
+  width:100%;padding:10px 14px 10px 38px;
+  background:var(--dark3);border:1px solid var(--border);
+  border-radius:8px;font-size:13px;color:#fff;outline:none;
+  font-family:'DM Sans',sans-serif;
+  transition:border-color 0.2s;
+}
+.pl-search input::placeholder{color:var(--muted)}
+.pl-search input:focus{border-color:var(--red)}
+.pl-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--muted)}
+
+.pl-pills{display:flex;gap:5px;flex-wrap:wrap}
+.pl-pill{
+  padding:5px 12px;border-radius:6px;font-size:11px;font-weight:500;
+  cursor:pointer;border:1px solid var(--border);background:transparent;
+  color:var(--muted);transition:all 0.15s;white-space:nowrap;
+  font-family:'DM Sans',sans-serif;
+}
+.pl-pill:hover{border-color:var(--red);color:var(--red)}
+.pl-pill.on{background:var(--red);color:#fff;border-color:var(--red)}
+
+.pl-grid-wrap{padding:14px}
+.pl-count{font-size:11px;color:var(--muted);margin-bottom:12px;letter-spacing:0.03em}
+.pl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--card-w),1fr));gap:10px}
+
+.pl-card{
+  background:var(--dark2);border:1px solid var(--border);
+  border-radius:10px;overflow:hidden;cursor:pointer;
+  transition:all 0.2s;position:relative;
+}
+.pl-card:hover{border-color:var(--red);transform:translateY(-3px);background:var(--dark3)}
+.pl-card::after{
+  content:'';position:absolute;inset:0;border-radius:10px;
+  background:linear-gradient(to bottom,transparent 60%,rgba(232,24,26,0.08));
+  opacity:0;transition:opacity 0.2s;pointer-events:none;
+}
+.pl-card:hover::after{opacity:1}
+.pl-card img{width:100%;aspect-ratio:2.5/3.5;object-fit:cover;display:block;background:var(--dark3)}
+.pl-card-body{padding:7px 9px}
+.pl-card-name{font-size:11px;font-weight:500;color:#ddd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-card-rarity{font-size:9px;color:var(--muted);margin-top:1px}
+.pl-card-price{font-size:10px;color:var(--red);font-weight:500;margin-top:2px}
+
+.modal-bg{
+  display:none;position:absolute;inset:0;
+  background:rgba(0,0,0,0.8);z-index:30;
+  justify-content:center;align-items:flex-start;padding:16px;
+  backdrop-filter:blur(4px);
+}
+.modal-bg.on{display:flex}
+.modal{
+  background:var(--dark2);border:1px solid var(--border);
+  border-radius:14px;max-width:290px;width:100%;overflow:hidden;
+  position:relative;
+}
+.modal img{width:100%;display:block}
+.modal-body{padding:16px}
+.modal-name{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:6px}
+.modal-tag{display:inline-block;padding:3px 10px;border-radius:4px;font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:10px}
+.modal-num{font-size:12px;color:var(--muted);margin-bottom:4px}
+.modal-price{font-family:'Rajdhani',sans-serif;font-size:24px;font-weight:700;color:var(--red);margin:8px 0}
+.modal-close{
+  position:absolute;top:10px;right:10px;
+  background:rgba(0,0,0,0.6);border:1px solid var(--border);
+  color:#fff;width:28px;height:28px;border-radius:6px;
+  cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;
+}
+.modal-btn{
+  display:block;width:100%;padding:11px;
+  background:var(--red);color:#fff;border:none;
+  border-radius:8px;font-size:13px;font-weight:500;
+  cursor:pointer;font-family:'DM Sans',sans-serif;
+  letter-spacing:0.02em;transition:background 0.15s;
+}
+.modal-btn:hover{background:var(--red-dark)}
+.pl-empty{text-align:center;padding:40px;color:var(--muted);font-size:13px}
+</style>
+
+<div class="pl">
+  <div class="pl-hero">
+    <div class="pl-brand-row">
+      <div class="pl-pokeball"></div>
+      <span class="pl-brand">PokeLight DEX</span>
+    </div>
+    <div class="pl-title">Ascended Heroes</div>
+    <div class="pl-sub">Mega Evolution Series · Englisch · 295 Karten · 30. Januar 2026</div>
+  </div>
+
+  <div class="pl-stats">
+    <div class="pl-stat">
+      <div class="pl-stat-val">295</div>
+      <div class="pl-stat-lbl">Total</div>
+    </div>
+    <div class="pl-stat">
+      <div class="pl-stat-val red">22</div>
+      <div class="pl-stat-lbl">SIR</div>
+    </div>
+    <div class="pl-stat">
+      <div class="pl-stat-val red">7</div>
+      <div class="pl-stat-lbl">Mega Attack</div>
+    </div>
+    <div class="pl-stat">
+      <div class="pl-stat-val">14</div>
+      <div class="pl-stat-lbl">Ultra Rare</div>
+    </div>
+  </div>
+
+  <div class="pl-controls">
+    <div class="pl-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="text" id="search" placeholder="Karte suchen..." oninput="doFilter()">
+    </div>
+    <div class="pl-pills" id="pills"></div>
+  </div>
+
+  <div class="pl-grid-wrap">
+    <div class="pl-count" id="count"></div>
+    <div class="pl-grid" id="grid"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <img id="m-img" src="" alt="">
+    <div class="modal-body">
+      <div id="m-name" class="modal-name"></div>
+      <div id="m-tag" class="modal-tag"></div>
+      <div id="m-num" class="modal-num"></div>
+      <div id="m-price" class="modal-price"></div>
+      <button class="modal-btn" onclick="openLink('https://pokelight.ch/products')">Im PokeLight Shop kaufen →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CARDS=[
+  {n:1,name:"Erika's Oddish",r:"Common",p:"$0.12"},
+  {n:2,name:"Erika's Gloom",r:"Uncommon",p:"$0.15"},
+  {n:3,name:"Erika's Vileplume ex",r:"Double Rare",p:"$1.25"},
+  {n:4,name:"Erika's Bellsprout",r:"Common",p:"$0.08"},
+  {n:5,name:"Erika's Weepinbell",r:"Uncommon",p:"$0.10"},
+  {n:6,name:"Erika's Victreebel",r:"Rare",p:"$0.19"},
+  {n:7,name:"Erika's Tangela",r:"Common",p:"$0.10"},
+  {n:8,name:"Chikorita",r:"Common",p:"$0.16"},
+  {n:9,name:"Bayleef",r:"Uncommon",p:"$0.12"},
+  {n:10,name:"Mega Meganium ex",r:"Double Rare",p:"$5.20"},
+  {n:11,name:"Wurmple",r:"Common",p:"$0.10"},
+  {n:12,name:"Silcoon",r:"Common",p:"$0.11"},
+  {n:13,name:"Beautifly",r:"Uncommon",p:"$0.12"},
+  {n:14,name:"Cascoon",r:"Common",p:"$0.08"},
+  {n:15,name:"Dustox",r:"Uncommon",p:"$0.11"},
+  {n:16,name:"Budew",r:"Common",p:"$0.09"},
+  {n:17,name:"Grubbin",r:"Common",p:"$0.06"},
+  {n:18,name:"Team Rocket's Tarountula",r:"Common",p:"$0.07"},
+  {n:19,name:"Team Rocket's Spidops",r:"Rare",p:"$0.09"},
+  {n:20,name:"Charmander",r:"Common",p:"$0.08"},
+  {n:21,name:"Charmeleon",r:"Uncommon",p:"$0.12"},
+  {n:22,name:"Mega Charizard Y ex",r:"Double Rare",p:"$6.64"},
+  {n:23,name:"Ethan's Slugma",r:"Common",p:"$0.10"},
+  {n:24,name:"Ethan's Magcargo",r:"Rare",p:"$0.06"},
+  {n:25,name:"Entei",r:"Rare",p:"$0.14"},
+  {n:26,name:"Ethan's Ho-Oh ex",r:"Double Rare",p:"$0.63"},
+  {n:27,name:"Numel",r:"Common",p:"$0.09"},
+  {n:28,name:"Camerupt",r:"Uncommon",p:"$0.07"},
+  {n:29,name:"Tepig",r:"Common",p:"$0.05"},
+  {n:30,name:"Pignite",r:"Uncommon",p:"$0.07"},
+  {n:31,name:"Mega Emboar ex",r:"Double Rare",p:"$1.13"},
+  {n:32,name:"N's Darumaka",r:"Common",p:"$0.09"},
+  {n:33,name:"N's Darmanitan",r:"Uncommon",p:"$0.09"},
+  {n:34,name:"Salandit",r:"Common",p:"$0.06"},
+  {n:35,name:"Salazzle",r:"Uncommon",p:"$0.06"},
+  {n:36,name:"Scorbunny",r:"Common",p:"$0.07"},
+  {n:37,name:"Raboot",r:"Common",p:"$0.10"},
+  {n:38,name:"Cinderace ex",r:"Double Rare",p:"$0.81"},
+  {n:39,name:"Psyduck",r:"Common",p:"$0.33"},
+  {n:40,name:"Golduck",r:"Uncommon",p:"$0.15"},
+  {n:41,name:"Totodile",r:"Common",p:"$0.14"},
+  {n:42,name:"Croconaw",r:"Uncommon",p:"$0.09"},
+  {n:43,name:"Mega Feraligatr ex",r:"Double Rare",p:"$3.43"},
+  {n:44,name:"Sneasel",r:"Common",p:"$0.08"},
+  {n:45,name:"Weavile",r:"Uncommon",p:"$0.09"},
+  {n:46,name:"Snorunt",r:"Common",p:"$0.24"},
+  {n:47,name:"Mega Froslass ex",r:"Double Rare",p:"$8.44"},
+  {n:48,name:"Regice ex",r:"Double Rare",p:"$0.69"},
+  {n:49,name:"N's Vanillite",r:"Common",p:"$0.09"},
+  {n:50,name:"N's Vanillish",r:"Common",p:"$0.08"},
+  {n:51,name:"N's Vanilluxe",r:"Uncommon",p:"$0.08"},
+  {n:52,name:"Snom",r:"Common",p:"$0.06"},
+  {n:53,name:"Frosmoth",r:"Uncommon",p:"$0.06"},
+  {n:54,name:"Glastrier",r:"Uncommon",p:"$0.13"},
+  {n:55,name:"Pikachu",r:"Common",p:"$0.27"},
+  {n:56,name:"Raichu",r:"Uncommon",p:"$0.13"},
+  {n:57,name:"Pikachu ex",r:"Double Rare",p:"$2.53"},
+  {n:58,name:"Voltorb ex",r:"Double Rare",p:"$0.61"},
+  {n:59,name:"Tynamo",r:"Common",p:"$0.07"},
+  {n:60,name:"Eelektrik",r:"Uncommon",p:"$0.10"},
+  {n:61,name:"Mega Eelektross ex",r:"Double Rare",p:"$2.05"},
+  {n:62,name:"Stunfisk",r:"Common",p:"$0.10"},
+  {n:63,name:"Helioptile",r:"Common",p:"$0.07"},
+  {n:64,name:"Heliolisk",r:"Uncommon",p:"$0.06"},
+  {n:65,name:"Charjabug",r:"Common",p:"$0.07"},
+  {n:66,name:"Vikavolt",r:"Uncommon",p:"$0.06"},
+  {n:67,name:"Tapu Koko",r:"Rare",p:"$0.10"},
+  {n:68,name:"Hop's Pincurchin ex",r:"Double Rare",p:"$0.56"},
+  {n:69,name:"Iono's Tadbulb",r:"Common",p:"$0.09"},
+  {n:70,name:"Iono's Bellibolt ex",r:"Double Rare",p:"$0.58"},
+  {n:71,name:"Iono's Wattrel",r:"Common",p:"$0.08"},
+  {n:72,name:"Iono's Kilowattrel",r:"Rare",p:"$0.07"},
+  {n:73,name:"Miraidon ex",r:"Double Rare",p:"$0.63"},
+  {n:74,name:"Clefairy",r:"Common",p:"$0.11"},
+  {n:75,name:"Clefable",r:"Uncommon",p:"$0.09"},
+  {n:76,name:"Lillie's Clefairy ex",r:"Double Rare",p:"$1.30"},
+  {n:77,name:"Team Rocket's Exeggcute",r:"Common",p:"$0.08"},
+  {n:78,name:"Team Rocket's Exeggutor",r:"Rare",p:"$0.08"},
+  {n:79,name:"Team Rocket's Mewtwo ex",r:"Double Rare",p:"$1.31"},
+  {n:80,name:"Togepi",r:"Common",p:"$0.12"},
+  {n:81,name:"Togetic",r:"Common",p:"$0.12"},
+  {n:82,name:"Togekiss",r:"Rare",p:"$0.10"},
+  {n:83,name:"Marill",r:"Common",p:"$0.14"},
+  {n:84,name:"Azumarill ex",r:"Double Rare",p:"$0.88"},
+  {n:85,name:"Misdreavus",r:"Common",p:"$0.10"},
+  {n:86,name:"Mismagius",r:"Rare",p:"$0.11"},
+  {n:87,name:"Ralts",r:"Common",p:"$0.08"},
+  {n:88,name:"Kirlia",r:"Common",p:"$0.16"},
+  {n:89,name:"Mega Gardevoir ex",r:"Double Rare",p:"$0.73"},
+  {n:90,name:"Shuppet",r:"Common",p:"$0.10"},
+  {n:91,name:"Banette",r:"Uncommon",p:"$0.08"},
+  {n:92,name:"Rotom",r:"Common",p:"$0.13"},
+  {n:93,name:"Swirlix",r:"Common",p:"$0.09"},
+  {n:94,name:"Slurpuff",r:"Uncommon",p:"$0.11"},
+  {n:95,name:"Hop's Phantump",r:"Common",p:"$0.17"},
+  {n:96,name:"Hop's Trevenant",r:"Rare",p:"$0.15"},
+  {n:97,name:"Team Rocket's Mimikyu",r:"Uncommon",p:"$0.09"},
+  {n:98,name:"Spectrier",r:"Rare",p:"$0.15"},
+  {n:99,name:"Munkidori",r:"Rare",p:"$0.22"},
+  {n:100,name:"Team Rocket's Diglett",r:"Common",p:"$0.06"},
+  {n:101,name:"Team Rocket's Dugtrio",r:"Uncommon",p:"$0.07"},
+  {n:102,name:"Hitmontop",r:"Common",p:"$0.08"},
+  {n:103,name:"Meditite",r:"Common",p:"$0.06"},
+  {n:104,name:"Medicham",r:"Common",p:"$0.10"},
+  {n:105,name:"Lunatone",r:"Rare",p:"$0.12"},
+  {n:106,name:"Solrock",r:"Uncommon",p:"$0.10"},
+  {n:107,name:"Regirock ex",r:"Double Rare",p:"$0.58"},
+  {n:108,name:"Groudon",r:"Rare",p:"$0.14"},
+  {n:109,name:"Cynthia's Gible",r:"Common",p:"$0.13"},
+  {n:110,name:"Cynthia's Gabite",r:"Uncommon",p:"$0.16"},
+  {n:111,name:"Cynthia's Garchomp ex",r:"Double Rare",p:"$0.91"},
+  {n:112,name:"Riolu",r:"Common",p:"$0.06"},
+  {n:113,name:"Mega Lucario ex",r:"Double Rare",p:"$1.47"},
+  {n:114,name:"Stunfisk ex",r:"Double Rare",p:"$0.68"},
+  {n:115,name:"Pancham",r:"Common",p:"$0.10"},
+  {n:116,name:"Mega Hawlucha ex",r:"Double Rare",p:"$1.47"},
+  {n:117,name:"Carbink",r:"Uncommon",p:"$0.06"},
+  {n:118,name:"Rolycoly",r:"Common",p:"$0.04"},
+  {n:119,name:"Carkol",r:"Common",p:"$0.06"},
+  {n:120,name:"Coalossal",r:"Rare",p:"$0.07"},
+  {n:121,name:"Koraidon ex",r:"Double Rare",p:"$0.68"},
+  {n:122,name:"Okidogi",r:"Rare",p:"$0.09"},
+  {n:123,name:"Gastly",r:"Common",p:"$0.07"},
+  {n:124,name:"Haunter",r:"Uncommon",p:"$0.12"},
+  {n:125,name:"Mega Gengar ex",r:"Double Rare",p:"$3.06"},
+  {n:126,name:"Team Rocket's Murkrow",r:"Common",p:"$0.11"},
+  {n:127,name:"Team Rocket's Honchkrow",r:"Rare",p:"$0.96"},
+  {n:128,name:"Poochyena",r:"Common",p:"$0.08"},
+  {n:129,name:"Mightyena",r:"Uncommon",p:"$0.08"},
+  {n:130,name:"Galarian Zigzagoon",r:"Common",p:"$0.07"},
+  {n:131,name:"Galarian Linoone",r:"Uncommon",p:"$0.09"},
+  {n:132,name:"Galarian Obstagoon",r:"Uncommon",p:"$0.07"},
+  {n:133,name:"Cynthia's Spiritomb",r:"Common",p:"$0.09"},
+  {n:134,name:"Scraggy",r:"Common",p:"$0.07"},
+  {n:135,name:"Mega Scrafty ex",r:"Double Rare",p:"$1.22"},
+  {n:136,name:"N's Zorua",r:"Common",p:"$0.11"},
+  {n:137,name:"N's Zoroark ex",r:"Double Rare",p:"$1.44"},
+  {n:138,name:"Vullaby",r:"Common",p:"$0.08"},
+  {n:139,name:"Mandibuzz ex",r:"Double Rare",p:"$0.59"},
+  {n:140,name:"Pangoro",r:"Uncommon",p:"$0.07"},
+  {n:141,name:"Hoopa",r:"Rare",p:"$0.08"},
+  {n:142,name:"Fezandipiti ex",r:"Double Rare",p:"$4.39"},
+  {n:143,name:"Pecharunt",r:"Rare",p:"$0.12"},
+  {n:144,name:"Mawile",r:"Uncommon",p:"$0.09"},
+  {n:145,name:"Registeel ex",r:"Double Rare",p:"$0.71"},
+  {n:146,name:"Pawniard",r:"Common",p:"$0.06"},
+  {n:147,name:"Bisharp",r:"Uncommon",p:"$0.06"},
+  {n:148,name:"Kingambit",r:"Rare",p:"$0.11"},
+  {n:149,name:"Togedemaru ex",r:"Double Rare",p:"$0.67"},
+  {n:150,name:"Dratini",r:"Common",p:"$0.21"},
+  {n:151,name:"Dragonair",r:"Uncommon",p:"$0.27"},
+  {n:152,name:"Mega Dragonite ex",r:"Double Rare",p:"$8.43"},
+  {n:153,name:"Rayquaza",r:"Rare",p:"$0.31"},
+  {n:154,name:"N's Reshiram",r:"Rare",p:"$0.14"},
+  {n:155,name:"N's Zekrom",r:"Rare",p:"$0.41"},
+  {n:156,name:"Noibat",r:"Common",p:"$0.10"},
+  {n:157,name:"Noivern",r:"Uncommon",p:"$0.08"},
+  {n:158,name:"Dreepy",r:"Common",p:"$0.06"},
+  {n:159,name:"Drakloak",r:"Uncommon",p:"$0.09"},
+  {n:160,name:"Dragapult ex",r:"Double Rare",p:"$1.23"},
+  {n:161,name:"Team Rocket's Meowth",r:"Common",p:"$0.08"},
+  {n:162,name:"Team Rocket's Kangaskhan ex",r:"Double Rare",p:"$1.09"},
+  {n:163,name:"Larry's Dunsparce",r:"Common",p:"$0.10"},
+  {n:164,name:"Larry's Dudunsparce ex",r:"Double Rare",p:"$0.67"},
+  {n:165,name:"Skitty",r:"Common",p:"$0.12"},
+  {n:166,name:"Delcatty",r:"Uncommon",p:"$0.11"},
+  {n:167,name:"Zangoose ex",r:"Double Rare",p:"$0.69"},
+  {n:168,name:"Larry's Starly",r:"Common",p:"$0.06"},
+  {n:169,name:"Larry's Staravia",r:"Common",p:"$0.04"},
+  {n:170,name:"Larry's Staraptor",r:"Rare",p:"$0.13"},
+  {n:171,name:"Fan Rotom",r:"Common",p:"$0.08"},
+  {n:172,name:"Mega Audino ex",r:"Double Rare",p:"$1.42"},
+  {n:173,name:"Larry's Rufflet",r:"Common",p:"$0.07"},
+  {n:174,name:"Larry's Braviary",r:"Uncommon",p:"$0.06"},
+  {n:175,name:"Larry's Komala",r:"Common",p:"$0.07"},
+  {n:176,name:"Drampa",r:"Uncommon",p:"$0.06"},
+  {n:177,name:"Hop's Cramorant",r:"Common",p:"$0.06"},
+  {n:178,name:"Terapagos",r:"Rare",p:"$0.08"},
+  {n:179,name:"Terapagos ex",r:"Double Rare",p:"$0.70"},
+  {n:180,name:"Acerola's Mischief",r:"Common",p:"$0.07"},
+  {n:181,name:"Air Balloon",r:"Uncommon",p:"$0.25"},
+  {n:182,name:"Anthea & Concordia",r:"Common",p:"$0.07"},
+  {n:183,name:"Boss's Orders",r:"Uncommon",p:"$0.27"},
+  {n:184,name:"Buddy-Buddy Poffin",r:"Uncommon",p:"$0.14"},
+  {n:185,name:"Canari",r:"Uncommon",p:"$0.23"},
+  {n:186,name:"Counter Gain",r:"Common",p:"$0.07"},
+  {n:187,name:"Fighting Gong",r:"Uncommon",p:"$0.18"},
+  {n:188,name:"Forest of Vitality",r:"Uncommon",p:"$0.14"},
+  {n:189,name:"Glass Trumpet",r:"Common",p:"$0.05"},
+  {n:190,name:"Iris's Fighting Spirit",r:"Common",p:"$0.06"},
+  {n:191,name:"Light Ball",r:"Uncommon",p:"$0.25"},
+  {n:192,name:"Lillie's Determination",r:"Uncommon",p:"$0.39"},
+  {n:193,name:"Mega Signal",r:"Common",p:"$0.11"},
+  {n:194,name:"Mystery Garden",r:"Uncommon",p:"$0.10"},
+  {n:195,name:"N's PP Up",r:"Common",p:"$0.10"},
+  {n:196,name:"Night Stretcher",r:"Uncommon",p:"$0.28"},
+  {n:197,name:"Nighttime Mine",r:"Uncommon",p:"$0.19"},
+  {n:198,name:"Poke Pad",r:"Uncommon",p:"$1.48"},
+  {n:199,name:"Premium Power Pro",r:"Common",p:"$0.09"},
+  {n:200,name:"Surfer",r:"Common",p:"$0.09"},
+  {n:201,name:"Team Rocket's Archer",r:"Common",p:"$0.10"},
+  {n:202,name:"Team Rocket's Ariana",r:"Uncommon",p:"$0.29"},
+  {n:203,name:"Team Rocket's Factory",r:"Uncommon",p:"$0.12"},
+  {n:204,name:"Team Rocket's Giovanni",r:"Uncommon",p:"$0.13"},
+  {n:205,name:"Team Rocket's Great Ball",r:"Common",p:"$0.07"},
+  {n:206,name:"Team Rocket's Hypnotizer",r:"Uncommon",p:"$0.13"},
+  {n:207,name:"Team Rocket's Petrel",r:"Uncommon",p:"$0.42"},
+  {n:208,name:"Team Rocket's Proton",r:"Common",p:"$0.10"},
+  {n:209,name:"Team Rocket's Transceiver",r:"Uncommon",p:"$0.14"},
+  {n:210,name:"Team Rocket's Watchtower",r:"Uncommon",p:"$0.15"},
+  {n:211,name:"Thick Scale",r:"Common",p:"$0.09"},
+  {n:212,name:"Tool Scrapper",r:"Uncommon",p:"$0.15"},
+  {n:213,name:"Ultra Ball",r:"Uncommon",p:"$0.15"},
+  {n:214,name:"Urbain",r:"Common",p:"$0.06"},
+  {n:215,name:"Waitress",r:"Uncommon",p:"$0.23"},
+  {n:216,name:"Prism Energy",r:"Uncommon",p:"$0.15"},
+  {n:217,name:"Team Rocket's Energy",r:"Uncommon",p:"$0.17"},
+  {n:218,name:"Erika's Tangela",r:"Illustration Rare",p:"$25.38"},
+  {n:219,name:"Beautifly",r:"Illustration Rare",p:"$8.11"},
+  {n:220,name:"Dustox",r:"Illustration Rare",p:"$4.88"},
+  {n:221,name:"Budew",r:"Illustration Rare",p:"$14.22"},
+  {n:222,name:"Ethan's Magcargo",r:"Illustration Rare",p:"$8.17"},
+  {n:223,name:"Numel",r:"Illustration Rare",p:"$5.63"},
+  {n:224,name:"Salazzle",r:"Illustration Rare",p:"$3.66"},
+  {n:225,name:"Scorbunny",r:"Illustration Rare",p:"$12.06"},
+  {n:226,name:"Psyduck",r:"Illustration Rare",p:"$72.38"},
+  {n:227,name:"Snorunt",r:"Illustration Rare",p:"$10.09"},
+  {n:228,name:"Weavile",r:"Illustration Rare",p:"$7.52"},
+  {n:229,name:"Heliolisk",r:"Illustration Rare",p:"$2.68"},
+  {n:230,name:"Vikavolt",r:"Illustration Rare",p:"$3.46"},
+  {n:231,name:"Iono's Wattrel",r:"Illustration Rare",p:"$12.08"},
+  {n:232,name:"Marill",r:"Illustration Rare",p:"$15.97"},
+  {n:233,name:"Misdreavus",r:"Illustration Rare",p:"$6.36"},
+  {n:234,name:"Banette",r:"Illustration Rare",p:"$11.52"},
+  {n:235,name:"Togekiss",r:"Illustration Rare",p:"$7.26"},
+  {n:236,name:"Slurpuff",r:"Illustration Rare",p:"$9.94"},
+  {n:237,name:"Hop's Trevenant",r:"Illustration Rare",p:"$5.88"},
+  {n:238,name:"Team Rocket's Mimikyu",r:"Illustration Rare",p:"$30.10"},
+  {n:239,name:"Team Rocket's Dugtrio",r:"Illustration Rare",p:"$11.47"},
+  {n:240,name:"Hitmontop",r:"Illustration Rare",p:"$7.27"},
+  {n:241,name:"Medicham",r:"Illustration Rare",p:"$5.95"},
+  {n:242,name:"Carbink",r:"Illustration Rare",p:"$6.25"},
+  {n:243,name:"Mightyena",r:"Illustration Rare",p:"$9.19"},
+  {n:244,name:"Cynthia's Spiritomb",r:"Illustration Rare",p:"$15.67"},
+  {n:245,name:"Galarian Obstagoon",r:"Illustration Rare",p:"$4.99"},
+  {n:246,name:"Mawile",r:"Illustration Rare",p:"$8.00"},
+  {n:247,name:"Dreepy",r:"Illustration Rare",p:"$16.17"},
+  {n:248,name:"Drakloak",r:"Illustration Rare",p:"$14.22"},
+  {n:249,name:"Larry's Staraptor",r:"Illustration Rare",p:"$5.62"},
+  {n:250,name:"Fan Rotom",r:"Illustration Rare",p:"$6.05"},
+  {n:251,name:"Mega Charizard Y ex",r:"Ultra Rare",p:"$18.50"},
+  {n:252,name:"Mega Froslass ex",r:"Ultra Rare",p:"$12.00"},
+  {n:253,name:"Mega Gengar ex",r:"Ultra Rare",p:"$15.00"},
+  {n:254,name:"Mega Dragonite ex",r:"Ultra Rare",p:"$22.00"},
+  {n:255,name:"Mega Meganium ex",r:"Ultra Rare",p:"$9.00"},
+  {n:256,name:"Mega Feraligatr ex",r:"Ultra Rare",p:"$11.00"},
+  {n:257,name:"Mega Emboar ex",r:"Ultra Rare",p:"$7.00"},
+  {n:258,name:"Mega Lucario ex",r:"Ultra Rare",p:"$8.50"},
+  {n:259,name:"Mega Gardevoir ex",r:"Ultra Rare",p:"$6.00"},
+  {n:260,name:"Mega Eelektross ex",r:"Ultra Rare",p:"$5.50"},
+  {n:261,name:"Mega Hawlucha ex",r:"Ultra Rare",p:"$7.00"},
+  {n:262,name:"Mega Scrafty ex",r:"Ultra Rare",p:"$6.50"},
+  {n:263,name:"Fezandipiti ex",r:"Ultra Rare",p:"$8.00"},
+  {n:264,name:"N's Zoroark ex",r:"Ultra Rare",p:"$6.00"},
+  {n:265,name:"Mega Charizard Y ex",r:"Mega Attack Rare",p:"$35.00"},
+  {n:266,name:"Mega Froslass ex",r:"Mega Attack Rare",p:"$28.00"},
+  {n:267,name:"Mega Gengar ex",r:"Mega Attack Rare",p:"$32.00"},
+  {n:268,name:"Mega Dragonite ex",r:"Mega Attack Rare",p:"$45.00"},
+  {n:269,name:"Mega Meganium ex",r:"Mega Attack Rare",p:"$18.00"},
+  {n:270,name:"Mega Feraligatr ex",r:"Mega Attack Rare",p:"$22.00"},
+  {n:271,name:"Mega Emboar ex",r:"Mega Attack Rare",p:"$15.00"},
+  {n:272,name:"Erika's Vileplume ex",r:"Special Illustration Rare",p:"$45.00"},
+  {n:273,name:"Mega Charizard Y ex",r:"Special Illustration Rare",p:"$120.00"},
+  {n:274,name:"Mega Feraligatr ex",r:"Special Illustration Rare",p:"$85.00"},
+  {n:275,name:"Mega Froslass ex",r:"Special Illustration Rare",p:"$95.00"},
+  {n:276,name:"Mega Eelektross ex",r:"Special Illustration Rare",p:"$55.00"},
+  {n:277,name:"Mega Hawlucha ex",r:"Special Illustration Rare",p:"$60.00"},
+  {n:278,name:"Mega Gengar ex",r:"Special Illustration Rare",p:"$110.00"},
+  {n:279,name:"Iono's Bellibolt ex",r:"Special Illustration Rare",p:"$48.00"},
+  {n:280,name:"Lillie's Clefairy ex",r:"Special Illustration Rare",p:"$52.00"},
+  {n:281,name:"Team Rocket's Mewtwo ex",r:"Special Illustration Rare",p:"$75.00"},
+  {n:282,name:"Mega Diancie ex",r:"Special Illustration Rare",p:"$65.00"},
+  {n:283,name:"Mega Hawlucha ex",r:"Special Illustration Rare",p:"$58.00"},
+  {n:284,name:"Mega Gengar ex",r:"Special Illustration Rare",p:"$115.00"},
+  {n:285,name:"Mega Scrafty ex",r:"Special Illustration Rare",p:"$50.00"},
+  {n:286,name:"N's Zoroark ex",r:"Special Illustration Rare",p:"$68.00"},
+  {n:287,name:"Marnie's Grimmsnarl ex",r:"Special Illustration Rare",p:"$72.00"},
+  {n:288,name:"Fezandipiti ex",r:"Special Illustration Rare",p:"$62.00"},
+  {n:289,name:"Steven's Metagross ex",r:"Special Illustration Rare",p:"$58.00"},
+  {n:290,name:"Mega Dragonite ex",r:"Special Illustration Rare",p:"$150.00"},
+  {n:291,name:"Canari",r:"Special Illustration Rare",p:"$55.00"},
+  {n:292,name:"Iris's Fighting Spirit",r:"Special Illustration Rare",p:"$48.00"},
+  {n:293,name:"Surfer",r:"Special Illustration Rare",p:"$45.00"},
+  {n:294,name:"Mega Charizard Y ex",r:"Special Illustration Rare",p:"$125.00"},
+  {n:295,name:"Mega Audino ex",r:"Hyper Rare",p:"$35.00"},
+];
+
+const RARITIES=['Alle','Common','Uncommon','Rare','Double Rare','Illustration Rare','Ultra Rare','Mega Attack Rare','Special Illustration Rare','Hyper Rare'];
+const RC={
+  'Special Illustration Rare':{bg:'rgba(100,80,220,0.2)',text:'#a090ff'},
+  'Mega Attack Rare':{bg:'rgba(232,24,26,0.2)',text:'#ff6060'},
+  'Illustration Rare':{bg:'rgba(20,180,120,0.2)',text:'#40d090'},
+  'Hyper Rare':{bg:'rgba(220,160,20,0.2)',text:'#f0c040'},
+  'Ultra Rare':{bg:'rgba(220,160,20,0.15)',text:'#d4a830'},
+  'Double Rare':{bg:'rgba(50,120,220,0.2)',text:'#60a0ff'},
+  'Rare':{bg:'rgba(50,180,80,0.15)',text:'#50c060'},
+  'Uncommon':{bg:'rgba(120,120,140,0.2)',text:'#8888aa'},
+  'Common':{bg:'rgba(80,80,90,0.2)',text:'#666677'},
+};
+
+let curRarity='Alle';
+
+function init(){
+  document.getElementById('pills').innerHTML=RARITIES.map((r,i)=>
+    `<button class="pl-pill${i===0?' on':''}" onclick="setRarity('${r}',this)">${r}</button>`
+  ).join('');
+  doFilter();
+}
+
+function setRarity(r,btn){
+  curRarity=r;
+  document.querySelectorAll('.pl-pill').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  doFilter();
+}
+
+function doFilter(){
+  const q=document.getElementById('search').value.toLowerCase();
+  let list=curRarity==='Alle'?CARDS:CARDS.filter(c=>c.r===curRarity);
+  if(q)list=list.filter(c=>c.name.toLowerCase().includes(q));
+  document.getElementById('count').textContent=list.length+' Karten';
+  if(!list.length){document.getElementById('grid').innerHTML='<div class="pl-empty">Keine Karten gefunden</div>';return;}
+  document.getElementById('grid').innerHTML=list.map(c=>`
+    <div class="pl-card" onclick="showCard(${c.n})">
+      <img src="https://images.scrydex.com/pokemon/me2pt5-${c.n}/small" loading="lazy" alt="${c.name}" onerror="this.style.opacity=0.1">
+      <div class="pl-card-body">
+        <div class="pl-card-name">${c.name}</div>
+        <div class="pl-card-rarity">${c.r}</div>
+        <div class="pl-card-price">${c.p}</div>
+      </div>
+    </div>`).join('');
+}
+
+function showCard(n){
+  const c=CARDS.find(x=>x.n===n);if(!c)return;
+  document.getElementById('m-img').src=`https://images.scrydex.com/pokemon/me2pt5-${c.n}/medium`;
+  document.getElementById('m-name').textContent=c.name;
+  const tag=document.getElementById('m-tag');
+  tag.textContent=c.r;
+  const col=RC[c.r]||{bg:'rgba(80,80,90,0.2)',text:'#888'};
+  tag.style.background=col.bg;tag.style.color=col.text;
+  document.getElementById('m-num').textContent='Karte Nr. '+c.n+' / 295';
+  document.getElementById('m-price').textContent=c.p;
+  document.getElementById('modal').classList.add('on');
+}
+
+function closeModal(){document.getElementById('modal').classList.remove('on');}
+init();
+</script>
